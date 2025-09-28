@@ -91,7 +91,7 @@ function html ($domains = array(), $orgs = array(), $dmarc_result_select = array
 				case "select":
 					// For a select option, the option_values column contains the name of an array variable, e.g.$org, that is built in dmarcts-report-viewer.php
 					$var = str_replace("$", "", $options[$option_name]['option_values']);	// Remove the '$', so e.g. '$org' becomes 'org'
-					create_select($option_name, $options[$option_name], $$var);	// Double $$ explanation: $var = org, so $$var = ${$var} = ${org} = $org
+					create_select($option_name, $$var, $options[$option_name]);	// Double $$ explanation: $var = org, so $$var = ${$var} = ${org} = $org
 					break 2;
 				default:
 					break 2;
@@ -137,7 +137,6 @@ function create_input_text($option_name, $option = array()) {
 	$extra_options = "";
 	$after = "";
 
-	$values = $option["option_values"];
 
 	if (isset($cookie_options[$option_name]) ) {
 		$value = "value='" . preg_replace("/'/", "&#39;", $cookie_options[$option_name]). "'";
@@ -213,46 +212,63 @@ function checked($option_name, $values) {
 	}
 }
 
-function create_select($option_name, $option = array(), $var) {
+function create_select($option_name, $var, $option = array()) {
 
 	global $html;
 	global $cookie_options;
 	// $ var is the array variable, e.g. $org
 
-	$values = $option["option_values"];
 	$selected = "";
 	$js = "";
 
-	$html[] = "					<tr>";
-	$html[] = "						<td class='left_column'>";
-	$html[] = "							<span  class='bold'><label for=" . $option_name . ">" . $option["option_label"] . " </label></span>";
-	$html[] = "							<br>";
-	$html[] = "							<span class='option_description'>" . $option["option_description"] . "</span>";
-	$html[] = "						</td>";
-	$html[] = "					<td class='right_column'>";
+	if (array_key_exists($option_name, $cookie_options)) {
+		$stored_value = $cookie_options[$option_name];
+	} elseif (isset($option['option_value'])) {
+		$stored_value = $option['option_value'];
+	} else {
+		$stored_value = null;
+	}
+
+
+	if (is_array($stored_value)) {
+		$stored_value = reset($stored_value);
+	}
+	$html[] = "                                     <tr>";
+	$html[] = "                                             <td class='left_column'>";
+	$html[] = "                                                     <span  class='bold'><label for=" . $option_name . ">" . $option["option_label"] . " </label></span>";
+	$html[] = "                                                     <br>";
+	$html[] = "                                                     <span class='option_description'>" . $option["option_description"] . "</span>";
+	$html[] = "                                             </td>";
+	$html[] = "                                     <td class='right_column'>";
 
 	if ( $option_name == "cssfile" ) {
 		$js = " onchange='change_stylesheet();'";
 	}
 
-	$html[] = "						<select class='x-css x-css-left-align' name='" . $option_name . "' id='sel" . $option_name . "'" . $js . ">";
+	$html[] = "                                             <select class='x-css x-css-left-align' name='" . $option_name . "' id='sel" . $option_name . "'" . $js . ">";
+	if (!is_array($var)) {
+		$var = array();
+	}
 	foreach ($var as $key => $value) {
-		if ( $cookie_options[$option_name] == $key ) {
+		if ($stored_value == $key) {
 			$selected = "selected";
 		} else {
 			$selected = "";
 		}
-		$html[] =	"							<option value='" . $key . "' " . $selected . ">" . $value . "</option>";
+		$html[] =       "                                                       <option value='" . $key . "' " . $selected . ">" . $value . "</option>";
 	}
 
-	$html[] = "					</td>";
-	$html[] = "				</tr>";
+	$html[] = "                                             </select>";
+	$html[] = "                                     </td>";
+	$html[] = "                             </tr>";
 }
 
 
 //####################################################################
 //### main ###########################################################
 //####################################################################
+
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath(__FILE__) === realpath($_SERVER['SCRIPT_FILENAME'])) {
 
 // These files must exist, in the same folder as this script.
 include "dmarcts-report-viewer-config.php";
@@ -312,16 +328,16 @@ ORDER BY org";
 $i = 1;
 $dmarc_result_select['all'] = "[all]";
 foreach($dmarc_result as $key => $value) {
-			$dmarc_result_select[$key] = $value['text'];
-			$i++;
+		$dmarc_result_select[$key] = $value['text'];
+		$i++;
 }
 
 
 $i = 1;
 $report_status_select['all'] = "[all]";
 foreach($dmarc_result as $key => $value) {
-			$report_status_select[$key] = $value['status_text'];
-			$i++;
+		$report_status_select[$key] = $value['status_text'];
+		$i++;
 }
 
 
@@ -343,4 +359,5 @@ echo html(
 	$cssfiles
 );
 // }
+}
 ?>

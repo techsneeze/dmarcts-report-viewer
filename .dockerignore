@@ -1,0 +1,6 @@
+.git
+.gitignore
+.gitattributes
+CHANGELOG.md
+README.md
+tests/

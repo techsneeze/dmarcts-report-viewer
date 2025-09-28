@@ -370,48 +370,66 @@ function configure() {
 	$cookie_options = array();
 	$cookie_timeout = 60*60*24*365;
 
-	if(!isset($_COOKIE[$cookie_name]) || $_COOKIE[$cookie_name] == "" ) {
+	if (!isset($_COOKIE[$cookie_name]) || $_COOKIE[$cookie_name] == "" ) {
 		// No Cookie
 		foreach ($option as $option_name) {
-			if ( $options[$option_name]['option_type'] != "heading" ) {
-				$cookie_options += array($option_name => $options[$option_name]['option_value']);
-			// 		foreach($options[$option_name] as $key=>$value) {
+			if (!isset($options[$option_name]['option_type']) || $options[$option_name]['option_type'] == "heading") {
+				continue;
 			}
+			$default_value = isset($options[$option_name]['option_value']) ? $options[$option_name]['option_value'] : "";
+			$cookie_options[$option_name] = $default_value;
 		}
-		setcookie($cookie_name, json_encode($cookie_options), time() + $cookie_timeout, "/");
+                setcookie($cookie_name, json_encode($cookie_options), time() + $cookie_timeout, "/");
+                $_COOKIE[$cookie_name] = json_encode($cookie_options);
 	} else {
 		// Cookie exists
-		if ($_SERVER["REQUEST_METHOD"] == "POST") {
+		if (isset($_SERVER["REQUEST_METHOD"]) && $_SERVER["REQUEST_METHOD"] == "POST") {
 			// POST
 			foreach ($option as $option_name) {
-				if ( $options[$option_name]['option_type'] != "heading" ) {
-					if ( is_null($_POST[$option_name]) ) {
-						$cookie_options += array($option_name => "");
+				if (!isset($options[$option_name]['option_type']) || $options[$option_name]['option_type'] == "heading") {
+					continue;
+				}
+				if (array_key_exists($option_name, $_POST)) {
+					$value = $_POST[$option_name];
+					if (is_array($value)) {
+						$cookie_options[$option_name] = array_map('test_input', $value);
 					} else {
-						$cookie_options += array($option_name => test_input($_POST[$option_name]));
+						$cookie_options[$option_name] = test_input($value);
 					}
+				} else {
+					$cookie_options[$option_name] = isset($options[$option_name]['option_value']) ? $options[$option_name]['option_value'] : "";
 				}
 			}
 			setcookie($cookie_name, json_encode($cookie_options), time() + $cookie_timeout, "/");
-			header("Location: dmarcts-report-viewer.php");
-			exit;
-		} else {	// Not POST
+			$_COOKIE[$cookie_name] = json_encode($cookie_options);
+			if (PHP_SAPI !== 'cli') {
+				header("Location: dmarcts-report-viewer.php");
+				exit;
+			}
+		} else {        // Not POST
 			$cookie_options = json_decode($_COOKIE[$cookie_name], true);
+			if (!is_array($cookie_options)) {
+				$cookie_options = array();
+			}
 
 			// Check if any options have been removed or added to $options[]
 			// Update $cookie_options with any new options from $options (excluding headings)
 			foreach ($option as $option_name) {
-				if ( $options[$option_name]['option_type'] != "heading" && is_null($cookie_options[$option_name]) ) {
-					$cookie_options[$option_name] = $options[$option_name]['option_value'];
+				if (!isset($options[$option_name]['option_type']) || $options[$option_name]['option_type'] == "heading") {
+					continue;
+				}
+				if (!array_key_exists($option_name, $cookie_options)) {
+					$cookie_options[$option_name] = isset($options[$option_name]['option_value']) ? $options[$option_name]['option_value'] : "";
 				}
 			}
 			// Remove any options from $cookie_options which are not in $options
-			foreach ($cookie_options as $key => $value) {
-				if ( $options[$key] == null ) {
+			foreach (array_keys($cookie_options) as $key) {
+				if (!array_key_exists($key, $options)) {
 					unset($cookie_options[$key]);
 				}
 			}
 			setcookie($cookie_name, json_encode($cookie_options), time() + $cookie_timeout, "/");
+			$_COOKIE[$cookie_name] = json_encode($cookie_options);
 		}
 	}
 }
