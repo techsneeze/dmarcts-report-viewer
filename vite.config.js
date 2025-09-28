@@ -13,7 +13,7 @@ export default defineConfig({
         chunkFileNames: 'assets/[name].js',
         assetFileNames: ({ name }) => {
           if (name && name.endsWith('.css')) {
-            return 'assets/main.css';
+            return 'assets/[name][extname]';
           }
           return 'assets/[name][extname]';
         }
