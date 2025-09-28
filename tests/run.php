@@ -16,10 +16,14 @@ require_once __DIR__ . '/../dmarcts-report-viewer-common.php';
 require_once __DIR__ . '/../src/transformers.php';
 require_once __DIR__ . '/../src/options-transformer.php';
 
+$cssfiles = array('default.css' => 'default.css');
+
 ob_start();
 
 function build_test_options(): array
 {
+    global $cssfiles;
+
     return array(
         'appearance_heading' => array(
             'option_type' => 'heading',

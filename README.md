@@ -10,6 +10,7 @@ A refreshed PHP + JavaScript dashboard for exploring parsed DMARC aggregate repo
 * Filter toolbar with structured form controls that update report lists without inline JavaScript.
 * JSON endpoints exposed for the report list and report detail panes, consumed by modern ES modules built with Vite.
 * Preferences panel for appearance and default filters rendered via reusable components.
+* Keyboard-accessible report list rows that expose their selection state via `aria-selected` without breaking table semantics.
 
 ## Requirements
 

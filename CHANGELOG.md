@@ -15,3 +15,4 @@
 
 ### Fixed
 - Tests now validate report transformers and option rendering groups to guard against regressions.
+- Report list rows now mirror selection styling when initialising `aria-selected` state.
