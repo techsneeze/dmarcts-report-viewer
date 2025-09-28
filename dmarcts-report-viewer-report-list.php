@@ -21,7 +21,7 @@ try {
 
     $dbh = connect_db($dbtype, $dbhost, $dbport, $dbname, $dbuser, $dbpass);
 
-    $where = build_report_where_clause($filters);
+    $where = build_report_where_clause($dbh, $filters);
 
     $sql = <<<SQL
         SELECT

@@ -161,3 +161,33 @@ function transform_record_row(array $row, bool $hostLookup, string $ip, array $d
         'dmarc' => $dmarcMeta,
     );
 }
+
+function format_report_xml(?string $xml): string
+{
+    if ($xml === null) {
+        return '';
+    }
+
+    $contents = trim($xml);
+    if ($contents === '') {
+        return '';
+    }
+
+    $document = new DOMDocument('1.0');
+    $document->preserveWhiteSpace = false;
+    $document->formatOutput = true;
+
+    $previous = libxml_use_internal_errors(true);
+    $loaded = $document->loadXML($contents);
+    $errors = libxml_get_errors();
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+
+    if (!$loaded || $errors) {
+        return $xml;
+    }
+
+    $formatted = $document->saveXML();
+
+    return $formatted === false ? $xml : $formatted;
+}

@@ -72,8 +72,9 @@ try {
         'sp' => $reportRow['policy_sp'],
         'pct' => $reportRow['policy_pct'],
     );
-    $report['rawXml'] = $reportRow['raw_xml'];
-    $report['prettyXml'] = formatXML($reportRow['raw_xml'], (string) $serial);
+    $rawXml = (string) ($reportRow['raw_xml'] ?? '');
+    $report['rawXml'] = $rawXml;
+    $report['prettyXml'] = format_report_xml($rawXml);
 
     $dmarcWhere = build_record_where_clause($dmarcSelect);
 

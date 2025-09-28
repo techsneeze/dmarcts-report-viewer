@@ -15,3 +15,4 @@
 
 ### Fixed
 - Tests now validate report transformers and option rendering groups to guard against regressions.
+- Guarded XML formatting against null/blank payloads so report downloads and tests no longer fail when raw XML is missing.

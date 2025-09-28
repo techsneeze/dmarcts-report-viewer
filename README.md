@@ -51,7 +51,7 @@ npm run lint    # ESLint for the ES modules
 php tests/run.php
 ```
 
-The PHP test harness covers option rendering utilities and cookie persistence.
+The PHP test harness covers option rendering utilities, cookie persistence, and XML formatting fallbacks.
 
 ## Usage
 

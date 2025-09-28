@@ -31,7 +31,7 @@ function build_test_options(): array
         'cssfile' => array(
             'option_type' => 'select',
             'option_label' => 'Default css file',
-            'option_values' => $cssfiles,
+            'option_values' => '$cssfiles',
             'option_value' => 'default.css',
             'option_description' => 'Test select'
         ),
@@ -139,6 +139,17 @@ $tests = array(
         assert_true(count($groups) === 1, 'Expected a single group from test options.');
         assert_true(count($groups[0]['fields']) === 2, 'Group should contain two fields.');
         assert_same('default.css', $groups[0]['fields'][0]['value'], 'Select field should default.');
+    },
+    'format_report_xml_handles_edge_cases' => function (): void {
+        $invalidXml = '<root>';
+        $validXml = '<root><child>value</child></root>';
+
+        assert_same('', format_report_xml(null), 'Null XML should return an empty string.');
+        assert_same('', format_report_xml('   '), 'Whitespace-only XML should return an empty string.');
+        assert_same($invalidXml, format_report_xml($invalidXml), 'Invalid XML should be returned unchanged.');
+
+        $pretty = format_report_xml($validXml);
+        assert_true(strpos($pretty, "\n") !== false, 'Valid XML should be pretty printed.');
     }
 );
 

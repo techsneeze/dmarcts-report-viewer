@@ -64,8 +64,7 @@ export function initReportList(container, state, { onSelect }) {
       const row = document.createElement('tr');
       row.dataset.serial = String(report.serial);
       row.tabIndex = 0;
-      row.setAttribute('role', 'button');
-      row.setAttribute('aria-pressed', String(state.getSelection()?.serial === report.serial));
+      row.setAttribute('aria-selected', String(state.getSelection()?.serial === report.serial));
       row.innerHTML = `
         <td class="status-cell"></td>
         <td>${report.domain}</td>
@@ -101,7 +100,7 @@ export function initReportList(container, state, { onSelect }) {
       body.querySelectorAll('tr').forEach((row) => {
         const isSelected = row.dataset.serial === String(selectedSerial);
         row.classList.toggle('is-selected', isSelected);
-        row.setAttribute('aria-pressed', String(isSelected));
+        row.setAttribute('aria-selected', String(isSelected));
       });
     }
   });
