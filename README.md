@@ -125,3 +125,22 @@ Clicking on the XML icon ![alt text](http://www.techsneeze.com/wp-content/upload
 
 
 More info can currently be found at : [TechSneeze.com](http://www.techsneeze.com/dmarc-report/)
+
+## Development
+
+The repository now includes a small regression suite for the options workflow.
+
+* Validate modified PHP files using the built-in linter:
+
+  ```sh
+  php -l dmarcts-report-viewer-common.php
+  php -l dmarcts-report-viewer-options.php
+  ```
+
+* Run the test harness to exercise cookie persistence and dropdown rendering behaviour:
+
+  ```sh
+  php tests/run.php
+  ```
+
+The tests run under PHP 8 and fail fast on notices/warnings to catch compatibility regressions.

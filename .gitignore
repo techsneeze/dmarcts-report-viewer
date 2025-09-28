@@ -1,1 +1,4 @@
 dmarcts-report-viewer-config.php
+vendor/
+composer.lock
+*.log
