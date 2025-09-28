@@ -1,6 +1,8 @@
 .git
 .gitignore
 .gitattributes
+node_modules/
+dist/
 CHANGELOG.md
 README.md
 tests/

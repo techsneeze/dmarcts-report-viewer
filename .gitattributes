@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.php linguist-language=PHP
+*.js linguist-language=JavaScript
+*.css linguist-language=CSS

@@ -2,8 +2,16 @@
 
 ## [Unreleased]
 ### Added
-- Regression tests covering option cookie persistence and select rendering.
+- Responsive filter toolbar, report list, and report detail templates rendered via shared PHP partials.
+- JSON report list and report detail endpoints consumed by new ES module front-end built with Vite.
+- WCAG-aligned design tokens, status badge iconography, and dark/light theme updates in `default.css` and `dusk2dawn.css`.
+- Modern JavaScript codebase organised into `api`, `state`, and component modules with ESLint coverage.
+- Updated README with build pipeline, design system, and development workflow documentation.
+
+### Changed
+- Replaced inline PHP string assembly with reusable templates and removed inline event handlers.
+- Refreshed options page to reuse the design system and structured form rendering helpers.
+- Expanded `.gitignore`, `.dockerignore`, and `.gitattributes` for Node/Vite artefacts.
 
 ### Fixed
-- Hardened option select rendering to respect missing cookies and emit valid markup.
-- Prevented PHP notices when reconciling option cookies, including absent POST values and removed settings.
+- Tests now validate report transformers and option rendering groups to guard against regressions.

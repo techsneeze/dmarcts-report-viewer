@@ -1,45 +1,142 @@
-/*
-dusk2dawn.css - Dusk2Dawn: A dark theme css file for dmarcts-report-viewer, a PHP based viewer of parsed DMARC reports.
-
-Copyright (C) 2021 John P. New
-
-Available at:
-https://github.com/techsneeze/dmarcts-report-viewer
-
-This file is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-
-This file is distributed in the hope that it will be useful, but WITHOUT
-ANY WARRANTY; without even the implied warranty of  MERCHANTABILITY or
-FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
-more details.
-
-You should have received a copy of the GNU General Public License along with
-this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-
-/* Include default.css */
-@import "default.css";
-
-/* All colors are controlled by the following section */
+/* High-contrast dusk theme */
 :root {
-	/* Ordered from darkest to lightest */
-	--text_over_colorbg: #000000;
-	--background: #292c2f;
-	--header: #4f555b;
-	--selected: #767c83;
-	--hover: #9aa1a8;
-	--shadow: #e1e9f0;
-	--text: #ffffff;
+        --font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 2rem;
+        --radius-sm: 0.375rem;
+        --radius-md: 0.75rem;
 
-	--link: #ff69b4;
-	--link_visited: #ff69b4;
-	--green: #85ff6a;
-	--yellow: #ffff64;
-	--orange: #ffb826;
-	--red: #ff4444;
-	--xml_highlighted: var(--hover);
-	--xml_pinned: var(--selected);
+        --color-surface: #121826;
+        --color-surface-raised: #1c2435;
+        --color-surface-muted: #202b3f;
+        --color-text-primary: #f3f4f9;
+        --color-text-secondary: #c0c6d9;
+        --color-border-subtle: rgba(240, 244, 255, 0.12);
+        --color-border-strong: rgba(240, 244, 255, 0.32);
+        --color-accent: #7aa2ff;
+        --color-on-accent: #0f172a;
+        --color-selection: rgba(122, 162, 255, 0.32);
+        --color-hover: rgba(122, 162, 255, 0.18);
+        --color-success: #38d996;
+        --color-on-success: #0d1a26;
+        --color-warning: #ffce73;
+        --color-on-warning: #0d1a26;
+        --color-error: #ff7b7b;
+        --color-on-error: #0d1a26;
+        --color-neutral: #94a3b8;
+        --color-on-neutral: #0f172a;
+        --color-danger-muted: rgba(255, 123, 123, 0.18);
+        --color-danger-text: #ffb4b4;
+}
+
+body {
+        margin: 0;
+        font-family: var(--font-family-base);
+        background-color: var(--color-surface);
+        color: var(--color-text-primary);
+        line-height: 1.5;
+}
+
+a {
+        color: var(--color-accent);
+}
+
+a:visited {
+        color: #9bb9ff;
+}
+
+select,
+input,
+button,
+textarea {
+        font: inherit;
+        color: inherit;
+}
+
+button {
+        cursor: pointer;
+}
+
+.table,
+table {
+        width: 100%;
+        border-collapse: collapse;
+}
+
+th,
+td {
+        padding: var(--space-sm);
+        text-align: left;
+}
+
+tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.04);
+}
+
+.status-badge--green {
+        background: var(--color-success);
+        color: var(--color-on-success);
+}
+
+.status-badge--yellow,
+.status-badge--orange {
+        background: var(--color-warning);
+        color: var(--color-on-warning);
+}
+
+.status-badge--red {
+        background: var(--color-error);
+        color: var(--color-on-error);
+}
+
+.status-badge--black,
+.status-badge--neutral {
+        background: var(--color-neutral);
+        color: var(--color-on-neutral);
+}
+
+.optionblock,
+.optionlist {
+        max-width: 960px;
+        margin: 0 auto;
+}
+
+.optionlist .option_title {
+        background: var(--color-surface-muted);
+        font-weight: 700;
+}
+
+.option_description {
+        color: var(--color-text-secondary);
+        font-style: italic;
+}
+
+input[type='text'],
+input[type='number'],
+select,
+textarea {
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-border-strong);
+        padding: var(--space-sm);
+        background: var(--color-surface-raised);
+}
+
+button.x-css,
+input[type='submit'] {
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+        padding: var(--space-xs) var(--space-md);
+}
+
+button.x-css:hover,
+input[type='submit']:hover {
+        filter: brightness(1.05);
+}
+
+pre {
+        white-space: pre-wrap;
 }
