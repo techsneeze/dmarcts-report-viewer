@@ -31,7 +31,7 @@ function build_test_options(): array
         'cssfile' => array(
             'option_type' => 'select',
             'option_label' => 'Default css file',
-            'option_values' => '$cssfiles',
+            'option_values' => $cssfiles,
             'option_value' => 'default.css',
             'option_description' => 'Test select'
         ),
