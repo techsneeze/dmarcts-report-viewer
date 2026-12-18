@@ -190,6 +190,10 @@ ORDER BY
 
 function formatXML($raw_xml, $reportnumber) {
 
+	if (empty($raw_xml)) {
+		return "<p>Raw XML not available.</p>";
+	}
+
 	global $dbh;
 
 	$out = "";
