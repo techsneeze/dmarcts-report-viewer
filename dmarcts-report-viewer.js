@@ -38,7 +38,11 @@ var available_height = 0;
 var report_data_xml_width = 0;
 
 const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
-const comparer = (idx, asc) => (a, b) => ((v1, v2) => v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v1 - v2 : v1.toString().localeCompare(v2))(getCellValue(asc ? a : b, idx), getCellValue(asc ? b : a, idx));
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => {
+	const n1 = v1.toString().replace(/,/g, '');
+	const n2 = v2.toString().replace(/,/g, '');
+	return v1 !== '' && v2 !== '' && !isNaN(n1) && !isNaN(n2) ? n1 - n2 : v1.toString().localeCompare(v2);
+})(getCellValue(asc ? a : b, idx), getCellValue(asc ? b : a, idx));
 
 var cookie_name = "dmarcts-options";
 
