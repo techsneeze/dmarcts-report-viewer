@@ -194,6 +194,19 @@ function formatXML($raw_xml, $reportnumber) {
 		return "<p>Raw XML not available.</p>";
 	}
 
+	if (substr(ltrim($raw_xml), 0, 1) !== '<') {
+		$decoded = base64_decode($raw_xml, true);
+		if ($decoded !== false) {
+			if (substr($decoded, 0, 2) === "\x1f\x8b") {
+				$uncompressed = @gzdecode($decoded);
+				if ($uncompressed !== false) {
+					$decoded = $uncompressed;
+				}
+			}
+			$raw_xml = $decoded;
+		}
+	}
+
 	global $dbh;
 
 	$out = "";
