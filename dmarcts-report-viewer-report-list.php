@@ -238,10 +238,15 @@ if( $org_select <> '' ) {
 // --------------------------------------------------------------------------
 if( $per_select <> '' ) {
 	$ye = substr( $per_select, 0, 4) + 0;
-	$mo = substr( $per_select, 5, 2) + 0;
-	$where .= ( $where <> '' ? " AND" : " WHERE" )
-	       . " ((extract(year from mindate) = $ye AND extract(month from mindate) = $mo) "
-	       . "  OR (extract(year from maxdate) = $ye AND extract(month from maxdate) = $mo)) ";
+	$mo = strlen( $per_select ) >= 7 ? substr( $per_select, 5, 2) + 0 : 0;
+	if ( $mo > 0 ) {
+		$where .= ( $where <> '' ? " AND" : " WHERE" )
+		       . " ((extract(year from mindate) = $ye AND extract(month from mindate) = $mo) "
+		       . "  OR (extract(year from maxdate) = $ye AND extract(month from maxdate) = $mo)) ";
+	} else {
+		$where .= ( $where <> '' ? " AND" : " WHERE" )
+		       . " (extract(year from mindate) = $ye OR extract(year from maxdate) = $ye) ";
+	}
 }
 
 // Include the rcount via left join, so we do not have to make an sql query

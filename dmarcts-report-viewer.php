@@ -123,7 +123,7 @@ function html ($domains = array(), $orgs = array(), $periods = array() ) {
 	// 	Period select
 	// 	--------------------------------------------------------------------------
 	if ( count( $periods ) > 0 ) {
-		$html[] = "<div class='options'><span class='optionlabel'>Month:</span><br>";
+		$html[] = "<div class='options'><span class='optionlabel'>Period:</span><br>";
 		$html[] = "<select class='x-css' name=\"Period\" id=\"selPeriod\" onchange=\"showReportlist('reportlistTbl')\">";
 		$html[] = "<option value=\"all\"" . ($cookie_options['Period'] ? "" : " selected=\"selected\"") . ">[all]</option>";
 
@@ -133,6 +133,11 @@ function html ($domains = array(), $orgs = array(), $periods = array() ) {
 				$arg =" selected=\"selected\"";
 			}
 			$html[] = "<option $arg value=\"$periods[$p]\">$periods[$p]</option>";
+		}
+
+		$years = array_unique(array_map(function($period) { return substr($period, 0, 4); }, $periods));
+		foreach ($years as $y) {
+			$html[] = "<option value=\"$y\">$y (all)</option>";
 		}
 
 		$html[] = "</select>";
