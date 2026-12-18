@@ -213,7 +213,7 @@ function checked($option_name, $values) {
 	}
 }
 
-function create_select($option_name, $option = array(), $var) {
+function create_select($option_name, $option, $var) {
 
 	global $html;
 	global $cookie_options;
